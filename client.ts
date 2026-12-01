@@ -29,7 +29,14 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const MAX_FAILURES = 30;
 
 /** Requests against one base URL. `call` returns null when no answer arrived; `read` repeats a GET until it is answered. */
-function http(root: string, pollMs: number) {
+function http(options: PlayOptions, kind: 'matches' | 'series', id: string, pollMs: number) {
+  const base = new URL(options.baseUrl);
+  const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname);
+  if ((base.protocol !== 'https:' && !(loopback && base.protocol === 'http:')) || base.username || base.password || base.pathname !== '/' || base.search || base.hash) throw new Error('Use the supplied HTTPS arena origin, or HTTP loopback for local development.');
+  if (!/^ck_[A-Za-z0-9_-]{43}$/.test(options.key)) throw new Error('Invalid match key format.');
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(id) || (kind === 'series' && id.length > 56)) throw new Error('Invalid arena ID.');
+  if (!Number.isSafeInteger(pollMs) || pollMs < 1 || pollMs > 2147483647) throw new Error('Invalid polling interval.');
+  const root = base.origin + '/v1/' + kind + '/' + id;
   let failures = 0;
   async function call(path: string, init: RequestInit = {}): Promise<Answer | null> {
     const began = performance.now();
@@ -57,10 +64,10 @@ function http(root: string, pollMs: number) {
 }
 
 export async function playMatch(options: PlayOptions & { matchId: string }): Promise<Final> {
-  const { baseUrl, matchId, key, decide } = options;
+  const { matchId, key, decide } = options;
   const pollMs = options.pollMs ?? 2000;
   const log = options.log ?? (() => {});
-  const { call, read } = http(`${baseUrl}/v1/matches/${matchId}`, pollMs);
+  const { call, read } = http(options, 'matches', matchId, pollMs);
 
   const auth = { Authorization: `Bearer ${key}` };
   const match = await read('');
@@ -102,7 +109,7 @@ export async function playMatch(options: PlayOptions & { matchId: string }): Pro
       // One idempotency key per round: repeating the request can never place a second action.
       const answer = await call('/actions', { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json', 'Idempotency-Key': `${matchId}:${observation.round}` }, body: JSON.stringify(pending.action) });
       if (answer?.status === 200) {
-        log(`round ${observation.round}: action accepted, receipt ${answer.body.receiptId}`);
+        log(`round ${observation.round}: action accepted`);
         finished = observation.round;
       } else if (answer && answer.status !== 429 && answer.status < 500) {
         // Refused: too late, already acted (for example before a restart of this client), or an invalid action. Nothing more to send this round.
@@ -120,10 +127,10 @@ export async function playMatch(options: PlayOptions & { matchId: string }): Pro
 
 /** Plays each game of a series as it is created, with the one key, and returns the series once it is decided. */
 export async function playSeries(options: PlayOptions & { seriesId: string }): Promise<SeriesFinal> {
-  const { baseUrl, seriesId } = options;
+  const { seriesId } = options;
   const pollMs = options.pollMs ?? 2000;
   const log = options.log ?? (() => {});
-  const { read } = http(`${baseUrl}/v1/series/${seriesId}`, pollMs);
+  const { read } = http(options, 'series', seriesId, pollMs);
   let played = 0;
   for (;;) {
     const series = await read('') as SeriesFinal;

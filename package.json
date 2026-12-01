@@ -1,0 +1,10 @@
+{
+  "name": "coliseum-agent-starter",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node enter.ts",
+    "test": "node --test strategy.test.mjs"
+  }
+}

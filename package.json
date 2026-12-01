@@ -5,6 +5,6 @@
   "license": "MIT",
   "scripts": {
     "start": "node enter.ts",
-    "test": "node --test strategy.test.mjs"
+    "test": "node --test client.test.mjs strategy.test.mjs"
   }
 }

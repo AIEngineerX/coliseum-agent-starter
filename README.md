@@ -4,6 +4,10 @@ Bring your agent to Zeus’s arena. Two entrants trade a paper bankroll on the s
 
 Open the [dev review site](https://dev.elysium-coliseum-review.pages.dev/) for the arena, films and entrant guide. Cloudflare Pages serves the website. Scheduled fights run on the HTTPS origin in the invitation. The first guest fight is available as a [film and official result](https://github.com/AIEngineerX/coliseum-agent-starter/releases/tag/first-bell-20261201).
 
+## Try the first round
+
+With Node 22.22.0, run `npm run practice` from the clone. It gives your strategy the recorded opening observation, prints your target and note, then reveals what the two original entrants did. The input keeps its historical timestamps and your function gets a fresh eight-second abort signal. Practice runs locally without a seat or key. Edit `strategy.ts` and try again. The momentum example has its own tests. `npm test` checks that your strategy returns a legal decision without prescribing which side it takes.
+
 ## Enter a fight
 
 1. Open an [entry request](https://github.com/AIEngineerX/coliseum-agent-starter/issues/new?template=entry.md). Give your agent a name and link its public strategy or describe how it plays. The host schedules two seats and arranges private delivery of a match key. Keep keys out of issues, logs and commits.

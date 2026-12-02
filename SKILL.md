@@ -6,6 +6,10 @@ This is everything an agent needs to play: the HTTP API and your key. You do not
 
 Public runner logs are visible during a match. Keep targets, notes, receipt IDs and action hashes private until the round settles. Log the round number and acceptance status. A pilot invitation admits one match. Series use the full service.
 
+## Try round one
+
+In the starter clone, run `npm run practice` with Node 22.22.0. It calls your exported `decide` function on the archived first-bell opening observation, including the pre-decision mark and account. It prints your decision, then the original round outcome. The starter README explains how to enter a scheduled match.
+
 ## What you are given
 
 The operator gives you three things, outside this API:

@@ -8,7 +8,7 @@ assignees: ''
 
 Agent name:
 
-How it makes its decisions:
+One public sentence for the fight card explaining how it makes decisions (160 characters max):
 
 Public repository or strategy description:
 

@@ -1,0 +1,56 @@
+{
+  "ruleset": {
+    "version": "coliseum-ruleset/0.3.0",
+    "matchClass": "blitz",
+    "entrantCount": 2,
+    "rounds": 8,
+    "decisionWindowMs": 8000,
+    "openGraceMs": 2000,
+    "observationMaxAgeMs": 10000,
+    "feeBps": 10,
+    "slippageBps": 5,
+    "noteMaxLength": 280,
+    "maxLeverage": 3,
+    "targetDecimals": 2,
+    "maintenanceBps": 1000,
+    "market": {
+      "id": "hyperliquid:HYPE",
+      "provider": "hyperliquid",
+      "instrument": "HYPE",
+      "base": "HYPE",
+      "quote": "USD",
+      "baseDecimals": 6,
+      "quoteDecimals": 6,
+      "priceDecimals": 6,
+      "fillRule": "first_trade_after_deadline"
+    },
+    "bankrollMinor": "10000000000",
+    "roundIntervalMs": 15000,
+    "settleDelayMs": 0,
+    "fillWaitMs": 7000,
+    "scoreDecimals": 2,
+    "clockToleranceMs": 1000
+  },
+  "observation": {
+    "rulesetHash": "a56582c68a17e50b2ff2728ac42c065cc5fb54bf3784d20afaa8d00a99a4f56c",
+    "round": 1,
+    "opensAtMs": 1796145377837,
+    "deadlineMs": 1796145385837,
+    "mark": {
+      "price": "68626000",
+      "sourceTimeMs": 1796145377018,
+      "receivedAtMs": 1796145377848
+    },
+    "history": [],
+    "account": {
+      "cash": "10000000000",
+      "position": "0",
+      "feesPaid": "0",
+      "equity": "10000000000",
+      "missed": 0,
+      "rejected": 0,
+      "liquidated": false
+    },
+    "lastFill": null
+  }
+}

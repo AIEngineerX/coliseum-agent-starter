@@ -33,5 +33,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log('Your target:', action.target);
   if (action.note) console.log('Your public note:', action.note);
   console.log('Recorded finish to round 1: Icarus went long and paid to enter. Charon held and led by $15.01.');
-  console.log('Watch the round: https://dev.elysium-coliseum-review.pages.dev/?stage=live');
+  console.log('Watch the replay: https://github.com/AIEngineerX/coliseum-agent-starter/releases/download/first-bell-20261201/first-fight.mp4');
 }

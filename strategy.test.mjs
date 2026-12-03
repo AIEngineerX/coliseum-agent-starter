@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decide } from './strategy.ts';
+import { decide } from './examples/momentum.ts';
 
 test('opening exposure, an unchanged mark, and both reversals', async () => {
   const observation = { round: 1, mark: { price: '100' }, account: { position: '0' }, history: [] };
